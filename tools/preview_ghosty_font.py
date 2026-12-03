@@ -2,7 +2,7 @@
 """Generate the five canonical font preview images."""
 
 
-from build_ghosty_font import OUT, TTFont
+from build_ghosty_font import OUT, TTFont, VERSION
 from PIL import Image, ImageDraw, ImageFont
 
 PREVIEW_FILES = (
@@ -39,8 +39,8 @@ def specimen(destination, resolution=1):
     image=Image.new("RGB",(640*resolution,480*resolution),"#F3E6FF")
     draw=ImageDraw.Draw(image)
     lines=[(24,48,38,"고스티 동글유령체"),
-           (26,77,17,"Ghosty Round Ghost / Regular 1.700"),
-           (24,128,32,"갋 값 밟 넓 짧 닭 읽 삶"),
+           (26,77,17,f"Ghosty Round Ghost / Regular {VERSION}"),
+           (24,128,32,"강 닥 방 달 왕 권 / 닭 삶"),
            (24,164,24,". , · : ; ‥ …   ! ? ¡ ¿ ÷ ※"),
            (24,194,20,"곡 국 눈 붑 옹 숭 숯 / 안녕하세요."),
            (24,226,16,"16px  갋 값 밟 넓 짧 읽 삶 앉 많 싫 흙"),
@@ -48,7 +48,7 @@ def specimen(destination, resolution=1):
            (24,290,24,"24px  갋 값 밟 넓 짧 읽 삶 앉 많 싫 흙"),
            (24,331,32,"32px  갋 값 밟 넓 짧 읽 삶"),
            (24,402,40,"♤   ♧   †   ‡   £   ¢"),
-           (24,473,16,"글자 획 굵기에 맞춘 동그란 점")]
+           (24,473,16,"강 닥 방 달 왕 권  /  공 곡 눈 붑")]
     for x,y,size,text in lines:
         font=ImageFont.truetype(str(font_path),size*resolution)
         draw.text((x*resolution,y*resolution),text,font=font,fill="#66429A",anchor="ls")

@@ -26,12 +26,13 @@ SOURCE = Path(__file__).resolve().parent
 EM = 1000
 FAMILY = "Ghosty Round Ghost"
 KOREAN_FAMILY = "고스티 동글유령체"
-VERSION = "1.700"
+VERSION = "1.800"
 STROKE_WIDTH = 100
 DOT_DIAMETER = 150
 PAIR_GAP = 32
 HANGUL_ADVANCE = 860
 HANGUL_OFFSET_X = -17
+WIDE_SYLLABLE_FINAL_SHIFT_X = 110
 STROKE_WIDTHS_USED = set()
 GHOST_SLOTS = {0x2664: "outline", 0x2667: "floating", 0x2020: "solid",
                0x2021: "sparkle", 0x00A3: "half", 0x00A2: "flame"}
@@ -393,8 +394,15 @@ def hangul_parts(cp):
         # Final clusters get genuine height and width, rather than a flattened
         # copy of an initial. In particular ㄼ needs both ㄹ channels and the ㅂ
         # counter to survive independently.
-        final_width = 660 if FINALS[ti] in CLUSTERS or FINALS[ti] in DOUBLES else 400 if FINALS[ti] == "ㅇ" else 470
-        final_box = ((920-final_width)/2,610 if v in "ㅜㅠ" else 575,final_width,380)
+        final = FINALS[ti]
+        paired_final = final in CLUSTERS or final in DOUBLES
+        final_width = 660 if paired_final else 400 if final == "ㅇ" else 470
+        final_x = (920 - final_width) / 2
+        # A medial at the right makes the upper block wider. Tuck a single
+        # final toward that side while keeping stacked syllables centered.
+        if not paired_final and v not in "ㅗㅛㅜㅠㅡ":
+            final_x += WIDE_SYLLABLE_FINAL_SHIFT_X
+        final_box = (final_x,610 if v in "ㅜㅠ" else 575,final_width,380)
         parts.append(("T",ti,final_box,STROKE_WIDTH))
     return parts
 

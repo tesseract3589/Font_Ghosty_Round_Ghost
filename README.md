@@ -1,6 +1,8 @@
 # 고스티 동글유령체
 
-둥글고 귀여운 손글씨 TTF입니다. 영문 이름은 **Ghosty Round Ghost**, 스타일은 **Regular**입니다. 배포 버전은 **v1.7**, TTF 내부 버전은 **1.700**입니다.
+둥글고 귀여운 손글씨 TTF입니다. 영문 이름은 **Ghosty Round Ghost**, 스타일은 **Regular**입니다. 배포 버전은 **v1.8**, TTF 내부 버전은 **1.800**입니다.
+
+v1.8에서는 ‘강’, ‘닥’, ‘왕’처럼 모음이 오른쪽에 놓이는 글자의 단자음 받침을 오른쪽으로 옮겼습니다.
 
 ## 사용 방법
 
@@ -42,11 +44,11 @@ python -m pip install -r requirements.txt
 python tools/build_ghosty_font.py
 python -m unittest discover -s tests -v
 python tools/preview_ghosty_font.py
-python tools/package_release.py --version 1.7
+python tools/package_release.py --version 1.8
 ```
 
 `tools/`에는 원본 중심선, 제작·검증·미리보기 도구가 있고 `tests/`에는 Python 회귀 검사가 있습니다. 문자 범위, 점 크기, 잘림, 한글 NFC/NFD 일치, 자모 겹침, 겹받침 공간, 모음 세로획과 여러 크기의 렌더링을 검사합니다.
 
 ## 배포 ZIP
 
-`dist/GhostyRoundGhost-v1.7.zip`에는 TTF, LICENSE, README와 위의 미리보기 5개가 포함됩니다. 제작 도구와 테스트 코드는 저장소에서 제공합니다.
+`dist/GhostyRoundGhost-v1.8.zip`에는 TTF, LICENSE, README와 위의 미리보기 5개가 포함됩니다. 제작 도구와 테스트 코드는 저장소에서 제공합니다.
